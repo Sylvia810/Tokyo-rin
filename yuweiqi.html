@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ 给俞苇祺的小网站 ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #2d1b4e 100%);
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            color: white;
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px rgba(255,105,180,0.5);
+        }
+
+        .header p {
+            color: rgba(255,255,255,0.6);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .hearts-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .heart {
+            font-size: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            filter: drop-shadow(0 0 10px rgba(255,105,180,0.3));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .heart:nth-child(odd) { animation-delay: 0.5s; }
+        .heart:nth-child(even) { animation-delay: 1s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-10px) scale(1.1); }
+        }
+
+        .heart:hover {
+            transform: scale(1.4) rotate(15deg);
+            filter: drop-shadow(0 0 25px rgba(255,105,180,0.8));
+        }
+
+        .quote-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .quote-card {
+            background: linear-gradient(135deg, #2d1b4e, #1a1a2e);
+            border: 2px solid rgba(255,105,180,0.3);
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 350px;
+            text-align: center;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.5) rotate(-10deg); opacity: 0; }
+            to { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .quote-card::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 80px;
+            color: rgba(255,105,180,0.2);
+            font-family: Georgia, serif;
+        }
+
+        .quote-emoji {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .quote-text {
+            color: white;
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .close-btn {
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(255,107,157,0.4);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: rgba(255,255,255,0.3);
+            font-size: 12px;
+        }
+
+        .hint {
+            text-align: center;
+            color: rgba(255,255,255,0.4);
+            font-size: 13px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>💗 给俞苇祺 💗</h1>
+        <p>点一颗爱心，接收一点温暖<br>你值得被爱 ✨</p>
+    </div>
+
+    <div class="hint">👇 点击下面的爱心看看~</div>
+
+    <div class="hearts-container">
+        <span class="heart" onclick="showQuote(0)">💖</span>
+        <span class="heart" onclick="showQuote(1)">💗</span>
+        <span class="heart" onclick="showQuote(2)">💕</span>
+        <span class="heart" onclick="showQuote(3)">💗</span>
+        <span class="heart" onclick="showQuote(4)">💖</span>
+        <span class="heart" onclick="showQuote(5)">💝</span>
+        <span class="heart" onclick="showQuote(6)">💕</span>
+        <span class="heart" onclick="showQuote(7)">💗</span>
+        <span class="heart" onclick="showQuote(8)">💖</span>
+        <span class="heart" onclick="showQuote(9)">💝</span>
+        <span class="heart" onclick="showQuote(10)">💕</span>
+        <span class="heart" onclick="showQuote(11)">💗</span>
+        <span class="heart" onclick="showQuote(12)">💖</span>
+        <span class="heart" onclick="showQuote(13)">💝</span>
+        <span class="heart" onclick="showQuote(14)">💕</span>
+    </div>
+
+    <div class="footer">
+        无论发生什么，你都不是一个人 💗
+    </div>
+
+    <div class="quote-modal" id="quoteModal">
+        <div class="quote-card">
+            <div class="quote-emoji" id="quoteEmoji">💗</div>
+            <div class="quote-text" id="quoteText"></div>
+            <button class="close-btn" onclick="closeQuote()">我收到了 💕</button>
+        </div>
+    </div>
+
+    <script>
+        const quotes = [
+            { emoji: '🌸', text: '你已经很棒了，不用苛责自己。每一天的你都值得被爱。' },
+            { emoji: '🌙', text: '累了就休息，没关系的。明天又是新的一天，你可以的。' },
+            { emoji: '⭐', text: '不要因为暂时的不开心就否定自己，你是很珍贵的人哦。' },
+            { emoji: '🍀', text: '生活会有起伏，但无论如何你都有能力度过难关。' },
+            { emoji: '🌈', text: '请相信，美好的事情正在等着你，只是还没到而已。' },
+            { emoji: '🦋', text: '有些事情放下比撑着更难，但你一定有这个力量。' },
+            { emoji: '🌻', text: '你不需要向任何人证明什么，你本来就很好。' },
+            { emoji: '💫', text: '偶尔脆弱也没关系，那说明你是个真实的人。' },
+            { emoji: '🌷', text: '世界上只有一个你，所以你要好好照顾自己呀。' },
+            { emoji: '🫶', text: '记得，你不是一个人在扛，我们都在呢。' },
+            { emoji: '✨', text: '今天的辛苦会变成明天的礼物，撑一下就好了。' },
+            { emoji: '🤗', text: '抱抱你，你值得世界上所有美好的事物。' },
+            { emoji: '🌺', text: '不管现在多难，光明总会来的，要有信心哦。' },
+            { emoji: '💝', text: '你很重要，你的存在对很多人来说都是礼物。' },
+            { emoji: '🦢', text: '偶尔停下脚步也没关系，这不是逃避，是休息。' }
+        ];
+
+        let lastQuote = -1;
+
+        function showQuote(index) {
+            // 避免重复
+            let newIndex = index;
+            while (newIndex === lastQuote) {
+                newIndex = Math.floor(Math.random() * quotes.length);
+            }
+            lastQuote = newIndex;
+
+            const quote = quotes[newIndex];
+            document.getElementById('quoteEmoji').textContent = quote.emoji;
+            document.getElementById('quoteText').textContent = quote.text;
+            document.getElementById('quoteModal').style.display = 'flex';
+        }
+
+        function closeQuote() {
+            document.getElementById('quoteModal').style.display = 'none';
+        }
+
+        // 点击背景关闭
+        document.getElementById('quoteModal').addEventListener('click', function(e) {
+            if (e.target === this) closeQuote();
+        });
+    </script>
+</body>
+</html>
