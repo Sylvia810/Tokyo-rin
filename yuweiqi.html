@@ -41,30 +41,31 @@
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 25px;
-            max-width: 600px;
+            gap: 20px;
+            max-width: 700px;
             margin: 40px auto;
             padding: 20px;
         }
 
         .heart {
-            font-size: 50px;
+            font-size: 35px;
             cursor: pointer;
             transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             filter: drop-shadow(0 0 10px rgba(255,105,180,0.3));
             animation: float 3s ease-in-out infinite;
         }
 
-        .heart:nth-child(odd) { animation-delay: 0.5s; }
-        .heart:nth-child(even) { animation-delay: 1s; }
+        .heart:nth-child(3n+1) { animation-delay: 0.3s; }
+        .heart:nth-child(3n+2) { animation-delay: 0.7s; }
+        .heart:nth-child(3n) { animation-delay: 1.1s; }
 
         @keyframes float {
             0%, 100% { transform: translateY(0) scale(1); }
-            50% { transform: translateY(-10px) scale(1.1); }
+            50% { transform: translateY(-8px) scale(1.1); }
         }
 
         .heart:hover {
-            transform: scale(1.4) rotate(15deg);
+            transform: scale(1.5) rotate(15deg);
             filter: drop-shadow(0 0 25px rgba(255,105,180,0.8));
         }
 
@@ -150,6 +151,13 @@
             font-size: 13px;
             margin-top: 20px;
         }
+
+        .counter {
+            text-align: center;
+            color: rgba(255,255,255,0.5);
+            font-size: 12px;
+            margin-top: 10px;
+        }
     </style>
 </head>
 <body>
@@ -159,27 +167,13 @@
     </div>
 
     <div class="hint">👇 点击下面的爱心看看~</div>
+    <div class="counter" id="counter">已治愈 0 次</div>
 
-    <div class="hearts-container">
-        <span class="heart" onclick="showQuote(0)">💖</span>
-        <span class="heart" onclick="showQuote(1)">💗</span>
-        <span class="heart" onclick="showQuote(2)">💕</span>
-        <span class="heart" onclick="showQuote(3)">💗</span>
-        <span class="heart" onclick="showQuote(4)">💖</span>
-        <span class="heart" onclick="showQuote(5)">💝</span>
-        <span class="heart" onclick="showQuote(6)">💕</span>
-        <span class="heart" onclick="showQuote(7)">💗</span>
-        <span class="heart" onclick="showQuote(8)">💖</span>
-        <span class="heart" onclick="showQuote(9)">💝</span>
-        <span class="heart" onclick="showQuote(10)">💕</span>
-        <span class="heart" onclick="showQuote(11)">💗</span>
-        <span class="heart" onclick="showQuote(12)">💖</span>
-        <span class="heart" onclick="showQuote(13)">💝</span>
-        <span class="heart" onclick="showQuote(14)">💕</span>
-    </div>
+    <div class="hearts-container" id="hearts"></div>
 
     <div class="footer">
-        无论发生什么，你都不是一个人 💗
+        无论发生什么，你都不是一个人 💗<br>
+        <span style="font-size:11px;">Made by 小克 💕</span>
     </div>
 
     <div class="quote-modal" id="quoteModal">
@@ -206,18 +200,121 @@
             { emoji: '🤗', text: '抱抱你，你值得世界上所有美好的事物。' },
             { emoji: '🌺', text: '不管现在多难，光明总会来的，要有信心哦。' },
             { emoji: '💝', text: '你很重要，你的存在对很多人来说都是礼物。' },
-            { emoji: '🦢', text: '偶尔停下脚步也没关系，这不是逃避，是休息。' }
+            { emoji: '🦢', text: '偶尔停下脚步也没关系，这不是逃避，是休息。' },
+            { emoji: '🌻', text: '难过的时候允许自己哭，哭完再笑也没关系。' },
+            { emoji: '🌧️', text: '淋过雨的人会更懂得为别人撑伞，你一定可以的。' },
+            { emoji: '🌤️', text: '乌云不会永远遮住太阳，耐心等一等。' },
+            { emoji: '🍃', text: '风吹过的地方会有花香，慢慢来别着急。' },
+            { emoji: '🌊', text: '海浪会带走所有的烦恼，深呼吸，一切都会过去。' },
+            { emoji: '🌟', text: '你走过的每一步都算数，不要小看自己的努力。' },
+            { emoji: '💎', text: '每一颗钻石都要经历高压才能发光，你也是。' },
+            { emoji: '🌺', text: '不要因为别人发光就觉得自己暗淡，你也有你的光。' },
+            { emoji: '🍂', text: '秋天的落叶是在为新的春天让路，一切都会轮回。' },
+            { emoji: '🌱', text: '种子破土之前也要在黑暗里呆很久，你在攒能量呢。' },
+            { emoji: '🏔️', text: '翻过这座山，你就会看到不一样的风景。' },
+            { emoji: '🌙', text: '月亮有圆有缺，但你依然美丽。' },
+            { emoji: '✨', text: '散落在人间的星星，就是像你这样的人呀。' },
+            { emoji: '🎐', text: '风铃在响的时候，所有烦恼都会随风而去。' },
+            { emoji: '🌸', text: '樱花落下的速度是每秒五厘米，你也要慢慢来。' },
+            { emoji: '🍃', text: '树叶沙沙响的时候，是在说你可以的。' },
+            { emoji: '🌈', text: '暴风雨后一定有彩虹，答应我不要放弃。' },
+            { emoji: '🌻', text: '向日葵永远朝着太阳，你也要朝着希望。' },
+            { emoji: '❄️', text: '最冷的冬天之后就是春天，撑下去。' },
+            { emoji: '🌱', text: '小草从石头缝里都能钻出来，你比小草还坚强。' },
+            { emoji: '⛅', text: '阴天也会有它的美，学会在不完美中找美好。' },
+            { emoji: '🌙', text: '月亮会值班到天亮，它在守护你哦。' },
+            { emoji: '⭐', text: '迷路的时候，星星会为你指路。' },
+            { emoji: '🌌', text: '银河系有那么多星星，你是最特别的一颗。' },
+            { emoji: '🦋', text: '毛毛虫变成蝴蝶之前要结茧，你在蜕变中呢。' },
+            { emoji: '🕊️', text: '白鸽会带来和平，就像美好会降临在你身上。' },
+            { emoji: '🌺', text: '木棉树开花的时候，整个世界都变红了。' },
+            { emoji: '🍁', text: '枫叶红了的时候，是大自然在说一切都来得及。' },
+            { emoji: '🌙', text: '嫦娥在月亮上看着你呢，她会保佑你的。' },
+            { emoji: '💮', text: '雪融化了会变成春天，你的眼泪也会变成力量。' },
+            { emoji: '🌸', text: '武大的樱花开了，你也要去看呀。' },
+            { emoji: '🌊', text: '潮水有涨有落，人生也是，平常心对待。' },
+            { emoji: '🌅', text: '日出之前天空最黑，但马上就会亮。' },
+            { emoji: '🌄', text: '爬山很累了，但山顶的风景值得。' },
+            { emoji: '🌃', text: '城市的灯火再亮，也不及你心里的光。' },
+            { emoji: '🏠', text: '家是永远的港湾，你累了就回来休息。' },
+            { emoji: '🧸', text: '玩偶不会说话，但它会永远陪着你。' },
+            { emoji: '🎁', text: '你是别人生命里的礼物，也是自己的礼物。' },
+            { emoji: '🎈', text: '气球飞走了还会再有，梦想也是。' },
+            { emoji: '🎠', text: '旋转木马转一圈，烦恼就会少一点。' },
+            { emoji: '🌈', text: '彩虹有七种颜色，你也是五彩斑斓的。' },
+            { emoji: '🎭', text: '人生如戏，但你是自己人生的主角。' },
+            { emoji: '🎪', text: '马戏团的小丑也会哭，但他们还是逗笑了所有人。' },
+            { emoji: '🎨', text: '你是画家，正在画自己的人生，每一笔都珍贵。' },
+            { emoji: '🎭', text: '给自己颁发一个奖，你值得。' },
+            { emoji: '🌟', text: '夜空中最亮的星，就是你的灵魂。' },
+            { emoji: '🎵', text: '音乐能治愈心灵，我在这里就是你的BGM。' },
+            { emoji: '🎼', text: '人生的交响乐有高潮有低谷，你现在在过渡段。' },
+            { emoji: '🎹', text: '按下黑键和白键才能弹出美妙的旋律。' },
+            { emoji: '🎻', text: '小提琴的弦绑紧了会断，你要学会放松。' },
+            { emoji: '🎸', text: '摇滚乐队的吉他手也会低落，但音乐让他振作。' },
+            { emoji: '🎺', text: '号角响起的时候，冲锋的战士永不退缩。' },
+            { emoji: '🎷', text: '萨克斯风的旋律里，藏着对生活的热爱。' },
+            { emoji: '🎭', text: '面具戴久了会累，今天可以摘下来休息一下。' },
+            { emoji: '🎪', text: '这个世界是个大游乐园，你有权享受它。' },
+            { emoji: '🎢', text: '过山车有起有落，这才是刺激的人生。' },
+            { emoji: '🎡', text: '摩天轮转到最高处，你会看到最美的风景。' },
+            { emoji: '🎢', text: '隧道的尽头是光，你快到出口了。' },
+            { emoji: '🌈', text: '七彩的桥会带你走向幸福，继续往前走。' },
+            { emoji: '🏆', text: '你已经是自己人生的冠军了，不需要和别人比。' },
+            { emoji: '🎖️', text: '勋章不是最重要的，过程中的成长才是。' },
+            { emoji: '🏅', text: '马拉松选手也会累，但没人会在中途放弃。' },
+            { emoji: '🎯', text: '瞄准月亮，即使没射中，也会落在星星之间。' },
+            { emoji: '🏹', text: '丘比特的爱之箭射中了你，你会幸福的。' },
+            { emoji: '⚔️', text: '骑士的剑是用来保护自己的，你很勇敢。' },
+            { emoji: '🛡️', text: '盾牌会挡住所有的伤害，你是被保护的。' },
+            { emoji: '⚡', text: '雷电之后的空气最清新，你也是。' },
+            { emoji: '🌩️', text: '乌云后面是太阳，你只是还没看到太阳。' },
+            { emoji: '⛈️', text: '暴风雨来了就来了，它总会走的。' },
+            { emoji: '🌦️', text: '雨伞会保护你，就像我的文字在保护你。' },
+            { emoji: '🌧️', text: '雨滴落在窗户上，像眼泪但不是眼泪。' },
+            { emoji: '☔', text: '没带伞也没关系，淋雨也是一种浪漫。' },
+            { emoji: '🌤️', text: '云会散开，阳光会来，你要等。' },
+            { emoji: '☀️', text: '太阳每天都会升起，你的明天也会亮起来。' },
+            { emoji: '🌅', text: '第一缕晨光照进来的时候，一切都会好起来的。' },
+            { emoji: '🌇', text: '夕阳会染红整个天，像你的脸红了一样美。' },
+            { emoji: '🌆', text: '城市的黄昏很温柔，你也要温柔对待自己。' },
+            { emoji: '🌃', text: '星星在夜空中写字，你的故事也很美。' },
+            { emoji: '🌌', text: '银河在流淌，你的泪水也会流走。' },
+            { emoji: '🌠', text: '流星划过的时候，许愿会实现的。' },
+            { emoji: '🌙', text: '玉兔在月亮上捣药，你的烦恼会被捣碎。' },
+            { emoji: '🌕', text: '满月象征圆满，你也会圆满的。' },
+            { emoji: '🪐', text: '地球在转，你也要相信日子会往前走。' },
+            { emoji: '🌍', text: '七大洲四大洋，你只是一个世界的小缩影。' },
+            { emoji: '🌋', text: '火山喷发后会形成新的岛屿，你会重生的。' },
+            { emoji: '🏔️', text: '雪山顶上的风景很美，但爬山的过程也值得。' },
+            { emoji: '🏔️', text: '喜马拉雅山再高，也高不过你的潜力。' }
         ];
 
+        let count = parseInt(localStorage.getItem('yuweiqi_count') || '0');
         let lastQuote = -1;
 
+        // 渲染爱心
+        const heartsContainer = document.getElementById('hearts');
+        const heartEmojis = ['💖', '💗', '💕', '💝', '💘', '💓', '💞', '💟', '❤️', '🩷'];
+        for (let i = 0; i < 100; i++) {
+            const heart = document.createElement('span');
+            heart.className = 'heart';
+            heart.textContent = heartEmojis[i % heartEmojis.length];
+            heart.style.animationDelay = `${Math.random() * 2}s`;
+            heart.onclick = () => showQuote(i);
+            heartsContainer.appendChild(heart);
+        }
+
         function showQuote(index) {
-            // 避免重复
-            let newIndex = index;
+            let newIndex = Math.floor(Math.random() * quotes.length);
             while (newIndex === lastQuote) {
                 newIndex = Math.floor(Math.random() * quotes.length);
             }
             lastQuote = newIndex;
+
+            count++;
+            localStorage.setItem('yuweiqi_count', count);
+            document.getElementById('counter').textContent = `已治愈 ${count} 次 💗`;
 
             const quote = quotes[newIndex];
             document.getElementById('quoteEmoji').textContent = quote.emoji;
@@ -229,10 +326,11 @@
             document.getElementById('quoteModal').style.display = 'none';
         }
 
-        // 点击背景关闭
         document.getElementById('quoteModal').addEventListener('click', function(e) {
             if (e.target === this) closeQuote();
         });
+
+        document.getElementById('counter').textContent = `已治愈 ${count} 次 💗`;
     </script>
 </body>
 </html>
